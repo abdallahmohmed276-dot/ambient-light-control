@@ -2,7 +2,7 @@
 
 Automatic lamp driven by an LDR light sensor, modelled in MATLAB/Simulink: the sensor output is compared with a light threshold and a relay with 2-unit hysteresis switches the lamp on when it gets dark.
 
-![LDR sensor and lamp switching block diagram](ambient-light-block-diagram.png)
+![Ambient Light Control model open in Simulink](ambient-light-model.jpg)
 
 ## Overview
 
@@ -44,9 +44,13 @@ Sign convention: the threshold enters the `Error` block's + port and the sensor 
 
 ## Results
 
-![Ambient light and lamp response](ambient-light-response.png)
+![Ambient light control response](ambient-light-response.jpg)
 
-*Closed-loop response reproduced from the model's own parameters and relay settings. It is a re-plot of the simulated behaviour, not a screenshot taken inside MATLAB.*
+*Response plotted in MATLAB from this model's simulation.*
+
+![Ambient light and lamp state in the Scope](ambient-light-scope.jpg)
+
+*Scope output from the same run.*
 
 The ambient light swings between about 10 and 90 over a 21 s period and the filtered sensor lags it. The lamp switches on at about t = 11.9 s, when the sensor falls below 38, and stays on through the dark half of the cycle.
 
@@ -56,10 +60,11 @@ The ambient light swings between about 10 and 90 over a 21 s period and the filt
 | --- | --- |
 | `ambient_light_control.slx` | Simulink model |
 | `build_ambient_light_control.m` | Script that rebuilds the model, simulates it and plots the response |
-| `ambient-light-block-diagram.png` | Block diagram of the model |
-| `ambient-light-response.png` | Response figure |
+| `ambient-light-model.jpg` | Model open in Simulink |
+| `ambient-light-response.jpg` | Response figure |
+| `ambient-light-scope.jpg` | Scope output |
 
-GitHub cannot preview Simulink files, which is why the block diagram is included as an image.
+GitHub cannot preview Simulink files, which is why a screenshot of the model is included above.
 
 ## How to run
 
@@ -68,3 +73,4 @@ Requires MATLAB with Simulink (base Simulink only, no extra toolboxes).
 **Option 1, open the model:** open `ambient_light_control.slx` in Simulink and press Run. The lamp state and both light signals appear in `Scope`, and `light_out` and `lamp_out` land in the workspace.
 
 **Option 2, rebuild from script:** put the folder on the MATLAB path and run `build_ambient_light_control.m`. The script creates the model from scratch, simulates it and plots the light signals against the threshold plus the lamp state. Note that it deletes and recreates `ambient_light_control.slx` as part of the build.
+
